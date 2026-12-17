@@ -45,7 +45,8 @@ func newCommand(env environment) *cobra.Command {
 	var send, yes, masked bool
 	reproduce := &cobra.Command{
 		Use: "reproduce [FILE]", Short: "Preview verified YAML or write both examples to a new directory",
-		Args: cobra.MaximumNArgs(1),
+		Example: "  kubemask reproduce examples/input.yaml",
+		Args:    cobra.MaximumNArgs(1),
 	}
 	reproduce.Flags().StringVarP(&outDir, "out", "o", "", "write mismatch.yaml and control.yaml into this new directory")
 	ask := &cobra.Command{
@@ -57,7 +58,8 @@ or a nonzero --max-input-tokens. A limit of 0 disables the token budget.
 
 KubeMask previews provider requests by default. Use --send to send the
 request after confirmation. Add --yes to skip confirmation.`,
-		Args: cobra.MaximumNArgs(1),
+		Example: "  kubemask ask examples/input.yaml",
+		Args:    cobra.MaximumNArgs(1),
 	}
 	ask.Flags().StringVar(&name, "provider", "demo", "demo, codex, claude, openai, anthropic, gemini or ollama")
 	ask.Flags().StringVar(&model, "model", "", "provider model ID (optional for codex and claude)")

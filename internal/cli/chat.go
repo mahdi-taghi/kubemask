@@ -46,8 +46,23 @@ func chatCommands(root *cobra.Command, file *string, opts *kubemask.Options, cha
 	var format promptOptions
 	var output, session, reply string
 	var replyUsage bool
-	chat := &cobra.Command{Use: "chat [FILE]", Short: "Export a fictional selector prompt for manual copy and paste", Args: cobra.MaximumNArgs(1)}
-	decode := &cobra.Command{Use: "decode [FILE]", Short: "Restore aliases in a manual chat reply using the original input and local session", Args: cobra.MaximumNArgs(1)}
+	const chatExample = `  dir=$(mktemp -d)
+  kubemask chat examples/input.yaml --session "$dir/case.key" --out "$dir/prompt.txt"`
+	chat := &cobra.Command{
+		Use:     "chat [FILE]",
+		Short:   "Export a fictional selector prompt for manual copy and paste",
+		Example: chatExample,
+		Args:    cobra.MaximumNArgs(1),
+	}
+	decode := &cobra.Command{
+		Use:   "decode [FILE]",
+		Short: "Restore aliases in a manual chat reply using the original input and local session",
+		Example: chatExample + `
+  # Use the fictional comparison as an offline reply.
+  grep '^Service ' "$dir/prompt.txt" > "$dir/reply.txt"
+  kubemask decode examples/input.yaml --session "$dir/case.key" --reply "$dir/reply.txt"`,
+		Args: cobra.MaximumNArgs(1),
+	}
 	format.flags(chat)
 	chat.Flags().StringVarP(&output, "out", "o", "", "write the prompt to a new file (default stdout)")
 	chat.Flags().StringVar(&session, "session", "", "create a private local session file; saving it enables later decoding with decode --session. For stdin, keep the same manifest bytes in a private file")

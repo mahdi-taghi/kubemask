@@ -5,6 +5,37 @@ import (
 	"testing"
 )
 
+func TestOfflineHelpExamples(t *testing.T) {
+	const setup = "dir=$(mktemp -d)"
+	const chat = `kubemask chat examples/input.yaml --session "$dir/case.key" --out "$dir/prompt.txt"`
+	for name, want := range map[string][]string{
+		"ask":  {"kubemask ask examples/input.yaml"},
+		"chat": {setup, chat},
+		"decode": {
+			setup, chat,
+			`grep '^Service ' "$dir/prompt.txt" > "$dir/reply.txt"`,
+			`kubemask decode examples/input.yaml --session "$dir/case.key" --reply "$dir/reply.txt"`,
+		},
+		"inspect":   {"kubemask inspect examples/input.yaml"},
+		"reproduce": {"kubemask reproduce examples/input.yaml"},
+	} {
+		out, _, err := execute(environment{}, "", name, "--help")
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, after, _ := strings.Cut(out, "Examples:\n")
+		examples, _, _ := strings.Cut(after, "\n\n")
+		for _, line := range want {
+			if !strings.Contains(examples, line) {
+				t.Errorf("%s help missing example %q", name, line)
+			}
+		}
+		if strings.Contains(examples, "--send") || strings.Contains(examples, "--live") {
+			t.Errorf("%s examples must stay offline", name)
+		}
+	}
+}
+
 func TestPodFlagHelp(t *testing.T) {
 	for _, name := range []string{"inspect", "ask", "chat", "decode", "reproduce"} {
 		out, _, err := execute(environment{}, "", name, "--help")

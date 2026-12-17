@@ -25,7 +25,12 @@ func inspectCommand(file *string, opts *kubemask.Options) *cobra.Command {
 	var options kube.CollectOptions
 	var contextName, format string
 	var repeat time.Duration
-	c := &cobra.Command{Use: "inspect [FILE]", Short: "Explain Service selection with an anonymous local report", Args: cobra.MaximumNArgs(1)}
+	c := &cobra.Command{
+		Use:     "inspect [FILE]",
+		Short:   "Explain Service selection with an anonymous local report",
+		Example: "  kubemask inspect examples/input.yaml",
+		Args:    cobra.MaximumNArgs(1),
+	}
 	f := c.Flags()
 	// Shadow the inherited flag so inspect can reject it without advertising it.
 	f.StringVar(&opts.Pod, "pod", "", "")
