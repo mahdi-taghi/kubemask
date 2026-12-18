@@ -249,6 +249,8 @@ For unattended requests, `--send --yes` skips confirmation. If you use stdin for
 
 ## Inspect a Service
 
+To try `kubectl kubemask inspect` with local files, see the [temporary kubectl plugin guide](docs/kubectl-plugin.md).
+
 Inspection requires v0.3.0 or later. The payments example has zero matches and one Pod with a different label value. The [fictional List](examples/list.yaml) shows a scaled-down Deployment and two equally close candidates.
 
 Include **all Pods in the namespace**. If you filter by the Service selector, you exclude the Pods you need to compare. KubeMask can check only the objects you supply.
